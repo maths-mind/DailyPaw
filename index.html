@@ -4,162 +4,137 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DailyPaw - Tu Mascota Virtual</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #ff9a76;
+            --accent: #6b8e23;
+            --light: #f5f5f5;
+            --dark: #333;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-        body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
             padding: 20px;
         }
-
-        .game-container {
-            background: white;
-            border-radius: 30px;
-            max-width: 450px;
+        
+        .container {
             width: 100%;
-            padding: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-
-        .logo {
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 32px;
-            font-weight: bold;
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding: 10px;
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            border-radius: 15px;
-            color: white;
-        }
-
-        .stat {
-            text-align: center;
-            flex: 1;
-        }
-
-        .stat-label {
-            font-size: 10px;
-            opacity: 0.9;
-        }
-
-        .stat-value {
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        .pet-area {
-            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            max-width: 800px;
+            background-color: white;
             border-radius: 20px;
-            padding: 40px 20px;
-            margin-bottom: 20px;
-            position: relative;
-            min-height: 300px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             overflow: hidden;
-            cursor: pointer;
-        }
-
-        .pet {
             position: relative;
-            transition: transform 0.3s;
         }
-
-        .pet:hover {
-            transform: scale(1.05);
-        }
-
-        .pet-body {
-            width: 120px;
-            height: 140px;
-            background: #FF6B9D;
-            border-radius: 50% 50% 45% 45%;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .pet-body.cat {
-            background: #FFA500;
-        }
-
-        .pet-body.dog {
-            background: #8B4513;
-        }
-
-        .pet-body.hamster {
-            background: #DEB887;
-        }
-
-        .pet-ears {
-            position: absolute;
-            top: -20px;
-            width: 100%;
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
             display: flex;
             justify-content: space-between;
-            padding: 0 15px;
+            align-items: center;
         }
-
-        .ear {
-            width: 30px;
-            height: 40px;
-            background: inherit;
-            border-radius: 50% 50% 0 0;
-        }
-
-        .ear.dog {
-            border-radius: 50%;
-            height: 50px;
-            transform: rotate(-20deg);
-        }
-
-        .ear.dog:last-child {
-            transform: rotate(20deg);
-        }
-
-        .pet-eyes {
+        
+        .logo {
             display: flex;
-            gap: 20px;
-            position: absolute;
-            top: 40px;
-            left: 50%;
-            transform: translateX(-50%);
+            align-items: center;
+            gap: 10px;
         }
-
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .stat-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .main-content {
+            display: flex;
+            min-height: 500px;
+        }
+        
+        .pet-area {
+            flex: 3;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+            position: relative;
+        }
+        
+        .pet-container {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .pet-body {
+            width: 150px;
+            height: 150px;
+            background-color: #ffcc99;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .pet-eyes {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 30px;
+        }
+        
         .eye {
-            width: 30px;
-            height: 30px;
-            background: white;
+            width: 20px;
+            height: 20px;
+            background-color: white;
             border-radius: 50%;
             position: relative;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+            overflow: hidden;
         }
-
+        
         .pupil {
-            width: 12px;
-            height: 12px;
-            background: #333;
+            width: 10px;
+            height: 10px;
+            background-color: black;
             border-radius: 50%;
             position: absolute;
             top: 50%;
@@ -167,1274 +142,931 @@
             transform: translate(-50%, -50%);
             transition: all 0.1s ease;
         }
-
+        
         .pet-mouth {
-            width: 30px;
-            height: 15px;
-            border: 3px solid #fff;
-            border-top: none;
-            border-radius: 0 0 15px 15px;
+            width: 40px;
+            height: 20px;
+            border-bottom: 3px solid #333;
+            border-radius: 0 0 20px 20px;
             position: absolute;
-            bottom: 40px;
+            top: 60%;
             left: 50%;
             transform: translateX(-50%);
         }
-
-        .outfit {
-            position: absolute;
-            pointer-events: none;
-            font-size: 40px;
+        
+        .pet-status {
+            margin-top: 20px;
+            text-align: center;
         }
-
-        .hat {
-            top: -30px;
-            left: 50%;
-            transform: translateX(-50%);
+        
+        .status-bar {
+            width: 200px;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 5px 0;
+            overflow: hidden;
         }
-
-        .accessory {
-            top: 50%;
-            right: -20px;
+        
+        .status-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.3s ease;
         }
-
-        .nav-buttons {
-            display: flex;
+        
+        .hunger-fill {
+            background-color: var(--secondary);
+            width: 80%;
+        }
+        
+        .happiness-fill {
+            background-color: var(--success);
+            width: 90%;
+        }
+        
+        .hygiene-fill {
+            background-color: var(--accent);
+            width: 70%;
+        }
+        
+        .actions-area {
+            flex: 2;
+            padding: 20px;
+            background-color: white;
+            border-left: 1px solid #eee;
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px;
+        }
+        
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
             margin-bottom: 20px;
         }
-
-        .nav-btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 14px;
-        }
-
-        .nav-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        .nav-btn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .section {
-            display: none;
-            animation: fadeIn 0.3s;
-        }
-
-        .section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .welcome-screen, .auth-screen {
-            text-align: center;
-        }
-
-        .pet-selector {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin: 30px 0;
-        }
-
-        .pet-option {
-            width: 100px;
-            height: 120px;
-            background: #f5f5f5;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 3px solid transparent;
+        
+        .task-item {
+            background-color: #f0f8ff;
+            border: 1px solid #d0e8ff;
+            border-radius: 10px;
+            padding: 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 10px;
-        }
-
-        .pet-option:hover {
-            transform: scale(1.05);
-            border-color: #667eea;
-        }
-
-        .pet-option.selected {
-            border-color: #f5576c;
-            background: #fff3f3;
-        }
-
-        .pet-option i {
-            font-size: 50px;
-            margin-bottom: 10px;
-        }
-
-        .btn {
-            padding: 12px 30px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            font-weight: bold;
+            gap: 5px;
             cursor: pointer;
-            font-size: 16px;
-            transition: all 0.3s;
-            margin: 10px 5px;
+            transition: all 0.2s ease;
         }
-
-        .btn:hover {
+        
+        .task-item:hover {
+            background-color: #e0f0ff;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
-
-        .btn-secondary {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        
+        .task-icon {
+            font-size: 1.5rem;
         }
-
-        .input-group {
-            margin: 15px 0;
-            text-align: left;
+        
+        .shop-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
         }
-
-        .input-group label {
+        
+        .shop-item {
+            background-color: #fff8f0;
+            border: 1px solid #ffd8b8;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .shop-item:hover {
+            background-color: #fff0e0;
+            transform: translateY(-2px);
+        }
+        
+        .shop-price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        .pet-selection {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .pet-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .pet-option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .pet-option.selected {
+            background-color: #e0f0ff;
+            border: 2px solid var(--primary);
+        }
+        
+        .pet-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+        }
+        
+        .cat-preview {
+            background-color: #ffcc99;
+        }
+        
+        .dog-preview {
+            background-color: #d2b48c;
+        }
+        
+        .hamster-preview {
+            background-color: #f0e68c;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
             display: block;
             margin-bottom: 5px;
             font-weight: bold;
-            color: #666;
         }
-
-        .input-group input {
+        
+        .form-group input {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 14px;
-            transition: all 0.3s;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
         }
-
-        .input-group input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        .tasks-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .task-card {
-            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-            border-radius: 15px;
-            padding: 15px;
-            text-align: center;
+        
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
             cursor: pointer;
-            transition: all 0.3s;
-            border: 3px solid transparent;
-        }
-
-        .task-card:hover {
-            transform: scale(1.05);
-            border-color: #667eea;
-        }
-
-        .task-card.completed {
-            opacity: 0.6;
-            border-color: #4CAF50;
-        }
-
-        .task-icon {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
-
-        .task-name {
             font-weight: bold;
-            font-size: 14px;
-            margin-bottom: 5px;
+            transition: all 0.2s ease;
         }
-
-        .task-reward {
-            font-size: 12px;
-            color: #666;
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
         }
-
-        .shop-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+        
+        .btn-primary:hover {
+            background-color: #3a5a80;
         }
-
-        .shop-item {
-            background: #f5f5f5;
-            border-radius: 12px;
-            padding: 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 2px solid transparent;
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
         }
-
-        .shop-item:hover {
-            border-color: #667eea;
-            transform: translateY(-2px);
+        
+        .btn-success:hover {
+            background-color: #218838;
         }
-
-        .shop-item.owned {
-            background: #e8f5e9;
-            border-color: #4CAF50;
-        }
-
-        .shop-item.equipped {
-            background: #fff3e0;
-            border-color: #FF9800;
-        }
-
-        .item-icon {
-            font-size: 35px;
-            margin-bottom: 5px;
-        }
-
-        .item-price {
-            font-size: 12px;
-            color: #f5576c;
-            font-weight: bold;
-        }
-
-        .progress-bar {
-            background: #e0e0e0;
-            border-radius: 10px;
-            height: 20px;
-            overflow: hidden;
-            margin: 10px 0;
-        }
-
-        .progress-fill {
-            background: linear-gradient(90deg, #4CAF50, #8BC34A);
-            height: 100%;
-            transition: width 0.5s;
+        
+        .streak-container {
             display: flex;
             align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .streak-days {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .streak-day {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+        }
+        
+        .streak-day.active {
+            background-color: var(--success);
+        }
+        
+        .inventory {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .inventory-item {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: #f0f0f0;
+            display: flex;
             justify-content: center;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
+            align-items: center;
+            border: 1px solid #ddd;
         }
-
-        .daily-streak {
-            background: linear-gradient(135deg, #FFD700, #FFA500);
-            border-radius: 15px;
-            padding: 15px;
-            text-align: center;
-            margin-bottom: 20px;
-            color: white;
-        }
-
-        .streak-number {
-            font-size: 36px;
-            font-weight: bold;
-        }
-
+        
         .notification {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: white;
             padding: 15px 20px;
+            background-color: var(--success);
+            color: white;
             border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-            display: none;
-            animation: slideIn 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
             z-index: 1000;
         }
-
-        @keyframes slideIn {
-            from { transform: translateX(400px); }
-            to { transform: translateX(0); }
+        
+        .notification.show {
+            transform: translateX(0);
         }
-
-        .status-bars {
-            margin-bottom: 15px;
+        
+        .daily-tasks {
+            margin-top: 20px;
         }
-
-        .status-item {
-            margin-bottom: 10px;
-        }
-
-        .status-label {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 5px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .category-tabs {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 15px;
-        }
-
-        .category-tab {
-            flex: 1;
-            padding: 8px;
-            background: #e0e0e0;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-
-        .category-tab.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .friends-list {
-            max-height: 300px;
-            overflow-y: auto;
-        }
-
-        .friend-item {
-            background: #f5f5f5;
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 10px;
+        
+        .daily-task {
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-
-        .search-box {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .search-box input {
-            flex: 1;
             padding: 10px;
-            border: 2px solid #e0e0e0;
+            background-color: #f9f9f9;
             border-radius: 10px;
+            margin-bottom: 10px;
         }
-
-        .logout-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: none;
-            border: none;
-            color: #666;
-            cursor: pointer;
-            font-size: 20px;
+        
+        .task-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-reward {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .task-completed {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .actions-area {
+                border-left: none;
+                border-top: 1px solid #eee;
+            }
+            
+            .tasks-grid, .shop-items {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="game-container">
-        <button class="logout-btn" id="logoutBtn" style="display: none;" title="Cerrar sesión">
-            <i class="fas fa-sign-out-alt"></i>
-        </button>
-
-        <!-- Pantalla de Bienvenida -->
-        <div id="welcomeScreen" class="section active welcome-screen">
-            <div class="logo">🐾 DailyPaw</div>
-            <h2 style="margin: 20px 0;">¡Bienvenido!</h2>
-            <p style="color: #666; margin-bottom: 30px;">Elige tu mascota virtual y personalízala</p>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🐾</span>
+                <h1>DailyPaw</h1>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span>💰</span>
+                    <span id="money">100</span>
+                </div>
+                <div class="stat-item">
+                    <span>🔥</span>
+                    <span id="streak">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>⭐</span>
+                    <span id="xp">0</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="pet-area">
+                <div class="pet-container">
+                    <div class="pet-body"></div>
+                    <div class="pet-eyes">
+                        <div class="eye">
+                            <div class="pupil"></div>
+                        </div>
+                        <div class="eye">
+                            <div class="pupil"></div>
+                        </div>
+                    </div>
+                    <div class="pet-mouth"></div>
+                </div>
+                <div class="pet-status">
+                    <div class="status-item">
+                        <div>Hambre</div>
+                        <div class="status-bar">
+                            <div class="status-fill hunger-fill"></div>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div>Felicidad</div>
+                        <div class="status-bar">
+                            <div class="status-fill happiness-fill"></div>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div>Higiene</div>
+                        <div class="status-bar">
+                            <div class="status-fill hygiene-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             
-            <div class="pet-selector">
-                <div class="pet-option" data-pet="cat">
-                    <i class="fas fa-cat" style="color: #FFA500;"></i>
-                    <span>Gato</span>
-                </div>
-                <div class="pet-option" data-pet="dog">
-                    <i class="fas fa-dog" style="color: #8B4513;"></i>
-                    <span>Perro</span>
-                </div>
-                <div class="pet-option" data-pet="hamster">
-                    <i class="fas fa-otter" style="color: #DEB887;"></i>
-                    <span>Hámster</span>
-                </div>
-            </div>
-
-            <button class="btn" id="continueToAuth" disabled>Continuar</button>
-        </div>
-
-        <!-- Pantalla de Autenticación -->
-        <div id="authScreen" class="section auth-screen">
-            <div class="logo">🐾 DailyPaw</div>
-            <h2 style="margin: 20px 0;">Crea tu cuenta</h2>
-            <p style="color: #666; margin-bottom: 20px;">Guarda tu progreso en la nube</p>
-
-            <div id="authForm">
-                <div class="input-group">
-                    <label>Email</label>
-                    <input type="email" id="emailInput" placeholder="tu@email.com">
-                </div>
-                <div class="input-group">
-                    <label>Contraseña</label>
-                    <input type="password" id="passwordInput" placeholder="••••••••">
-                </div>
-                <div class="input-group">
-                    <label>Nombre de usuario</label>
-                    <input type="text" id="usernameInput" placeholder="Mi nombre">
-                </div>
-
-                <button class="btn" id="signupBtn">Crear Cuenta</button>
-                <button class="btn btn-secondary" id="loginBtn">Ya tengo cuenta</button>
-            </div>
-        </div>
-
-        <!-- Pantalla Principal del Juego -->
-        <div id="gameScreen" class="section">
-            <div class="header">
-                <div class="stat">
-                    <div class="stat-label">Nivel</div>
-                    <div class="stat-value" id="level">1</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-label"><i class="fas fa-fire"></i> Racha</div>
-                    <div class="stat-value" id="streak">0</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-label"><i class="fas fa-coins"></i> Monedas</div>
-                    <div class="stat-value" id="coins">100</div>
-                </div>
-            </div>
-
-            <div class="pet-area" id="petArea">
-                <div class="pet" id="pet">
-                    <div class="pet-body" id="petBody">
-                        <div class="pet-ears" id="petEars"></div>
-                        <div class="pet-eyes">
-                            <div class="eye">
-                                <div class="pupil" id="pupil1"></div>
-                            </div>
-                            <div class="eye">
-                                <div class="pupil" id="pupil2"></div>
-                            </div>
-                        </div>
-                        <div class="pet-mouth"></div>
+            <div class="actions-area">
+                <h2 class="section-title">Tareas Diarias</h2>
+                <div class="tasks-grid">
+                    <div class="task-item" id="feed-task">
+                        <span class="task-icon">🍎</span>
+                        <span>Alimentar</span>
                     </div>
-                    <div class="outfit hat" id="hat"></div>
-                    <div class="outfit accessory" id="accessory"></div>
-                </div>
-            </div>
-
-            <div class="nav-buttons">
-                <button class="nav-btn active" data-section="home">
-                    <i class="fas fa-home"></i> Inicio
-                </button>
-                <button class="nav-btn" data-section="tasks">
-                    <i class="fas fa-check-square"></i> Tareas
-                </button>
-                <button class="nav-btn" data-section="shop">
-                    <i class="fas fa-shopping-bag"></i> Tienda
-                </button>
-                <button class="nav-btn" data-section="friends">
-                    <i class="fas fa-users"></i> Amigos
-                </button>
-                <button class="nav-btn" data-section="stats">
-                    <i class="fas fa-chart-bar"></i> Estado
-                </button>
-            </div>
-
-            <!-- Sección Inicio -->
-            <div id="home" class="section active">
-                <div class="daily-streak">
-                    <div class="streak-number" id="streakDisplay">0</div>
-                    <div>días consecutivos</div>
-                    <div style="font-size: 12px; margin-top: 10px;">
-                        Última visita: <span id="lastVisit">Hoy</span>
+                    <div class="task-item" id="clean-task">
+                        <span class="task-icon">🛁</span>
+                        <span>Bañar</span>
                     </div>
-                </div>
-
-                <div style="background: #f5f5f5; border-radius: 15px; padding: 15px; text-align: center;">
-                    <h3 style="margin-bottom: 10px;">¡Hola, <span id="welcomeUsername">Usuario</span>!</h3>
-                    <p style="font-size: 14px; color: #666;">
-                        Completa tareas diarias para ganar monedas y experiencia. ¡Cuida de tu mascota cada día!
-                    </p>
-                </div>
-            </div>
-
-            <!-- Sección Tareas -->
-            <div id="tasks" class="section">
-                <h3 style="margin-bottom: 15px;">Tareas Diarias</h3>
-                <div class="tasks-grid" id="tasksGrid"></div>
-            </div>
-
-            <!-- Sección Tienda -->
-            <div id="shop" class="section">
-                <h3 style="margin-bottom: 15px;">Tienda</h3>
-                <div class="category-tabs">
-                    <button class="category-tab active" data-category="food">
-                        <i class="fas fa-utensils"></i> Comida
-                    </button>
-                    <button class="category-tab" data-category="clothes">
-                        <i class="fas fa-tshirt"></i> Ropa
-                    </button>
-                    <button class="category-tab" data-category="accessories">
-                        <i class="fas fa-hat-wizard"></i> Accesorios
-                    </button>
-                </div>
-                <div class="shop-grid" id="shopGrid"></div>
-            </div>
-
-            <!-- Sección Amigos -->
-            <div id="friends" class="section">
-                <h3 style="margin-bottom: 15px;">Mis Amigos</h3>
-                
-                <div class="search-box">
-                    <input type="text" id="searchFriend" placeholder="Buscar por email...">
-                    <button class="btn" id="addFriendBtn">
-                        <i class="fas fa-user-plus"></i>
-                    </button>
-                </div>
-
-                <div class="friends-list" id="friendsList">
-                    <p style="text-align: center; color: #666;">No tienes amigos todavía</p>
-                </div>
-            </div>
-
-            <!-- Sección Estado -->
-            <div id="stats" class="section">
-                <h3 style="margin-bottom: 15px;">Estado de la Mascota</h3>
-                <div class="status-bars">
-                    <div class="status-item">
-                        <div class="status-label">
-                            <span><i class="fas fa-smile"></i> Felicidad</span>
-                            <span id="happinessValue">100%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="happiness" style="width: 100%"></div>
-                        </div>
+                    <div class="task-item" id="play-task">
+                        <span class="task-icon">⚽</span>
+                        <span>Jugar</span>
                     </div>
-                    <div class="status-item">
-                        <div class="status-label">
-                            <span><i class="fas fa-drumstick-bite"></i> Hambre</span>
-                            <span id="hungerValue">80%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="hunger" style="width: 80%"></div>
-                        </div>
-                    </div>
-                    <div class="status-item">
-                        <div class="status-label">
-                            <span><i class="fas fa-soap"></i> Higiene</span>
-                            <span id="hygieneValue">90%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="hygiene" style="width: 90%"></div>
-                        </div>
+                    <div class="task-item" id="teeth-task">
+                        <span class="task-icon">🦷</span>
+                        <span>Cepillar dientes</span>
                     </div>
                 </div>
                 
-                <div style="background: #f5f5f5; border-radius: 15px; padding: 15px; margin-top: 15px;">
-                    <h4 style="margin-bottom: 10px;">Progreso de Nivel</h4>
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="expBar"></div>
+                <h2 class="section-title">Tienda</h2>
+                <div class="shop-items">
+                    <div class="shop-item" data-item="food" data-price="20">
+                        <span class="task-icon">🍖</span>
+                        <span>Comida Premium</span>
+                        <span class="shop-price">20💰</span>
                     </div>
-                    <p style="font-size: 12px; color: #666; margin-top: 5px;">
-                        <span id="currentExp">0</span> / <span id="maxExp">100</span> EXP
-                    </p>
+                    <div class="shop-item" data-item="toy" data-price="50">
+                        <span class="task-icon">🎾</span>
+                        <span>Juguete Nuevo</span>
+                        <span class="shop-price">50💰</span>
+                    </div>
+                    <div class="shop-item" data-item="hat" data-price="100">
+                        <span class="task-icon">🧢</span>
+                        <span>Sombrero</span>
+                        <span class="shop-price">100💰</span>
+                    </div>
+                    <div class="shop-item" data-item="bow" data-price="80">
+                        <span class="task-icon">🎀</span>
+                        <span>Lazo</span>
+                        <span class="shop-price">80💰</span>
+                    </div>
+                </div>
+                
+                <div class="streak-container">
+                    <span>Racha:</span>
+                    <div class="streak-days" id="streak-days">
+                        <!-- Los días de racha se generarán con JS -->
+                    </div>
+                </div>
+                
+                <div class="inventory" id="inventory">
+                    <!-- Los objetos comprados aparecerán aquí -->
                 </div>
             </div>
         </div>
     </div>
+    
+    <!-- Modal de personalización -->
+    <div class="modal" id="customization-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Personaliza tu mascota</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p>Elige el tipo de mascota que quieres:</p>
+            <div class="pet-selection">
+                <div class="pet-option" data-type="cat">
+                    <div class="pet-preview cat-preview"></div>
+                    <span>Gato</span>
+                </div>
+                <div class="pet-option" data-type="dog">
+                    <div class="pet-preview dog-preview"></div>
+                    <span>Perro</span>
+                </div>
+                <div class="pet-option" data-type="hamster">
+                    <div class="pet-preview hamster-preview"></div>
+                    <span>Hámster</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="pet-name">Nombre de tu mascota:</label>
+                <input type="text" id="pet-name" placeholder="Ej: Max">
+            </div>
+            <div class="form-group">
+                <label for="username">Tu nombre de usuario:</label>
+                <input type="text" id="username" placeholder="Ej: usuario123">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" placeholder="Crea una contraseña">
+            </div>
+            <button class="btn btn-primary" id="save-pet">Guardar</button>
+        </div>
+    </div>
+    
+    <!-- Modal de tareas diarias obligatorias -->
+    <div class="modal" id="daily-tasks-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tareas del Día</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="daily-tasks" id="daily-tasks-list">
+                <!-- Las tareas diarias se generarán con JS -->
+            </div>
+            <button class="btn btn-success" id="close-daily-tasks">Cerrar</button>
+        </div>
+    </div>
+    
+    <!-- Notificación -->
+    <div class="notification" id="notification">
+        ¡Tarea completada! +10💰 y +5⭐
+    </div>
 
-    <div class="notification" id="notification"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        // Configuración de Supabase - REEMPLAZA CON TUS CREDENCIALES
-        const SUPABASE_URL = 'TU_SUPABASE_URL';
-        const SUPABASE_KEY = 'TU_SUPABASE_ANON_KEY';
-        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-        // Estado del juego
-        let gameState = {
-            userId: null,
-            username: '',
-            petType: null,
-            level: 1,
-            exp: 0,
-            coins: 100,
+        // Estado de la aplicación
+        const state = {
+            money: 100,
             streak: 0,
-            lastVisit: null,
-            happiness: 100,
+            xp: 0,
+            petType: null,
+            petName: null,
+            username: null,
+            lastLogin: null,
             hunger: 80,
-            hygiene: 90,
-            ownedItems: [],
-            equippedItems: { hat: null, accessory: null },
-            completedTasks: [],
-            friends: []
+            happiness: 90,
+            hygiene: 70,
+            inventory: [],
+            dailyTasks: [],
+            completedTasks: []
         };
 
-        let currentCategory = 'food';
-        let selectedPetType = null;
-
-        const tasks = [
-            { id: 'brush', name: 'Cepillarse', icon: 'fa-tooth', reward: 20, exp: 10 },
-            { id: 'shower', name: 'Ducharse', icon: 'fa-shower', reward: 30, exp: 15 },
-            { id: 'backpack', name: 'Mochila', icon: 'fa-backpack', reward: 25, exp: 12 },
-            { id: 'breakfast', name: 'Desayuno', icon: 'fa-coffee', reward: 15, exp: 8 },
-            { id: 'homework', name: 'Deberes', icon: 'fa-book', reward: 40, exp: 20 },
-            { id: 'exercise', name: 'Ejercicio', icon: 'fa-running', reward: 35, exp: 18 }
-        ];
-
-        const shopItems = {
-            food: [
-                { id: 'pizza', name: 'Pizza', icon: 'fa-pizza-slice', price: 50, effect: 'hunger' },
-                { id: 'burger', name: 'Hamburguesa', icon: 'fa-hamburger', price: 40, effect: 'hunger' },
-                { id: 'icecream', name: 'Helado', icon: 'fa-ice-cream', price: 30, effect: 'happiness' },
-                { id: 'cake', name: 'Pastel', icon: 'fa-birthday-cake', price: 60, effect: 'happiness' }
-            ],
-            clothes: [
-                { id: 'cap', name: 'Gorra', icon: 'fa-hat-cowboy', price: 100, type: 'hat' },
-                { id: 'crown', name: 'Corona', icon: 'fa-crown', price: 200, type: 'hat' },
-                { id: 'wizard', name: 'Sombrero', icon: 'fa-hat-wizard', price: 150, type: 'hat' },
-                { id: 'santa', name: 'Santa', icon: 'fa-hat-santa', price: 120, type: 'hat' }
-            ],
-            accessories: [
-                { id: 'glasses', name: 'Gafas', icon: 'fa-glasses', price: 80, type: 'accessory' },
-                { id: 'star', name: 'Estrella', icon: 'fa-star', price: 100, type: 'accessory' },
-                { id: 'heart', name: 'Corazón', icon: 'fa-heart', price: 90, type: 'accessory' },
-                { id: 'medal', name: 'Medalla', icon: 'fa-medal', price: 110, type: 'accessory' }
-            ]
-        };
-
+        // Elementos DOM
+        const moneyElement = document.getElementById('money');
+        const streakElement = document.getElementById('streak');
+        const xpElement = document.getElementById('xp');
+        const streakDaysElement = document.getElementById('streak-days');
+        const inventoryElement = document.getElementById('inventory');
+        const pupils = document.querySelectorAll('.pupil');
+        const customizationModal = document.getElementById('customization-modal');
+        const dailyTasksModal = document.getElementById('daily-tasks-modal');
+        const notification = document.getElementById('notification');
+        const petBody = document.querySelector('.pet-body');
+        
         // Inicialización
         document.addEventListener('DOMContentLoaded', function() {
-            initializeApp();
+            loadState();
+            setupEventListeners();
+            updateUI();
+            checkDailyLogin();
+            
+            // Mostrar modal de personalización si no hay mascota configurada
+            if (!state.petType) {
+                customizationModal.style.display = 'flex';
+            } else {
+                // Mostrar tareas diarias al iniciar
+                setTimeout(() => {
+                    dailyTasksModal.style.display = 'flex';
+                }, 1000);
+            }
         });
 
-        async function initializeApp() {
-            // Verificar sesión existente
-            const { data: { session } } = await supabase.auth.getSession();
-            
-            if (session) {
-                await loadUserData(session.user.id);
-                showGameScreen();
-            } else {
-                setupWelcomeScreen();
+        // Cargar estado desde localStorage
+        function loadState() {
+            const savedState = localStorage.getItem('dailyPawState');
+            if (savedState) {
+                Object.assign(state, JSON.parse(savedState));
             }
-
-            setupEventListeners();
         }
 
-        function setupWelcomeScreen() {
-            const petOptions = document.querySelectorAll('.pet-option');
-            const continueBtn = document.getElementById('continueToAuth');
-
-            petOptions.forEach(option => {
-                option.addEventListener('click', function() {
-                    petOptions.forEach(o => o.classList.remove('selected'));
-                    this.classList.add('selected');
-                    selectedPetType = this.dataset.pet;
-                    continueBtn.disabled = false;
-                });
-            });
-
-            continueBtn.addEventListener('click', function() {
-                if (selectedPetType) {
-                    gameState.petType = selectedPetType;
-                    showSection('authScreen');
-                }
-            });
+        // Guardar estado en localStorage
+        function saveState() {
+            localStorage.setItem('dailyPawState', JSON.stringify(state));
         }
 
+        // Configurar event listeners
         function setupEventListeners() {
-            // Botones de autenticación
-            document.getElementById('signupBtn').addEventListener('click', handleSignup);
-            document.getElementById('loginBtn').addEventListener('click', handleLogin);
-            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
-
-            // Navegación
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const section = this.dataset.section;
-                    showGameSection(section);
-                });
-            });
-
-            // Tabs de categorías
-            document.querySelectorAll('.category-tab').forEach(tab => {
-                tab.addEventListener('click', function() {
-                    showShopCategory(this.dataset.category);
-                });
-            });
-
-            // Amigos
-            document.getElementById('addFriendBtn').addEventListener('click', addFriend);
-
-            // Seguimiento de ojos
-            document.getElementById('petArea').addEventListener('mousemove', handleEyeTracking);
-        }
-
-        function handleEyeTracking(e) {
-            const petArea = document.getElementById('petArea');
-            const pupils = [document.getElementById('pupil1'), document.getElementById('pupil2')];
-            
-            const rect = petArea.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const petRect = document.getElementById('pet').getBoundingClientRect();
-            const petCenterX = petRect.left + petRect.width / 2 - rect.left;
-            const petCenterY = petRect.top + petRect.height / 2 - rect.top;
-            
-            const angle = Math.atan2(y - petCenterY, x - petCenterX);
-            const distance = Math.min(6, Math.hypot(x - petCenterX, y - petCenterY) / 20);
-            
-            pupils.forEach(pupil => {
-                const moveX = Math.cos(angle) * distance;
-                const moveY = Math.sin(angle) * distance;
-                pupil.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
-            });
-        }
-
-        async function handleSignup() {
-            const email = document.getElementById('emailInput').value;
-            const password = document.getElementById('passwordInput').value;
-            const username = document.getElementById('usernameInput').value;
-
-            if (!email || !password || !username) {
-                showNotification('⚠️ Por favor completa todos los campos', 'error');
-                return;
-            }
-
-            try {
-                const { data, error } = await supabase.auth.signUp({
-                    email: email,
-                    password: password
-                });
-
-                if (error) throw error;
-
-                if (data.user) {
-                    gameState.userId = data.user.id;
-                    gameState.username = username;
-
-                    // Crear perfil de usuario en la base de datos
-                    await createUserProfile(data.user.id, username);
+            // Ojos que siguen el ratón
+            document.addEventListener('mousemove', (e) => {
+                const eyes = document.querySelectorAll('.eye');
+                eyes.forEach(eye => {
+                    const eyeRect = eye.getBoundingClientRect();
+                    const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+                    const eyeCenterY = eyeRect.top + eyeRect.height / 2;
                     
-                    showNotification('✅ ¡Cuenta creada con éxito!', 'success');
-                    setTimeout(() => showGameScreen(), 1500);
-                }
-            } catch (error) {
-                showNotification('❌ Error: ' + error.message, 'error');
-            }
-        }
-
-        async function handleLogin() {
-            const email = document.getElementById('emailInput').value;
-            const password = document.getElementById('passwordInput').value;
-
-            if (!email || !password) {
-                showNotification('⚠️ Por favor ingresa email y contraseña', 'error');
-                return;
-            }
-
-            try {
-                const { data, error } = await supabase.auth.signInWithPassword({
-                    email: email,
-                    password: password
+                    const angle = Math.atan2(e.clientY - eyeCenterY, e.clientX - eyeCenterX);
+                    const distance = Math.min(5, Math.sqrt(
+                        Math.pow(e.clientX - eyeCenterX, 2) + 
+                        Math.pow(e.clientY - eyeCenterY, 2)
+                    ) / 20);
+                    
+                    const pupil = eye.querySelector('.pupil');
+                    pupil.style.transform = `translate(-50%, -50%) translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
                 });
-
-                if (error) throw error;
-
-                if (data.user) {
-                    await loadUserData(data.user.id);
-                    showNotification('✅ ¡Bienvenido de vuelta!', 'success');
-                    setTimeout(() => showGameScreen(), 1500);
-                }
-            } catch (error) {
-                showNotification('❌ Error: ' + error.message, 'error');
-            }
-        }
-
-        async function handleLogout() {
-            try {
-                await supabase.auth.signOut();
-                location.reload();
-            } catch (error) {
-                showNotification('❌ Error al cerrar sesión', 'error');
-            }
-        }
-
-        async function createUserProfile(userId, username) {
-            try {
-                const { error } = await supabase
-                    .from('users')
-                    .insert([
-                        {
-                            id: userId,
-                            username: username,
-                            pet_type: gameState.petType,
-                            level: gameState.level,
-                            exp: gameState.exp,
-                            coins: gameState.coins,
-                            streak: gameState.streak,
-                            last_visit: new Date().toISOString(),
-                            happiness: gameState.happiness,
-                            hunger: gameState.hunger,
-                            hygiene: gameState.hygiene,
-                            owned_items: JSON.stringify(gameState.ownedItems),
-                            equipped_items: JSON.stringify(gameState.equippedItems),
-                            completed_tasks: JSON.stringify(gameState.completedTasks)
-                        }
-                    ]);
-
-                if (error) throw error;
-            } catch (error) {
-                console.error('Error creando perfil:', error);
-            }
-        }
-
-        async function loadUserData(userId) {
-            try {
-                const { data, error } = await supabase
-                    .from('users')
-                    .select('*')
-                    .eq('id', userId)
-                    .single();
-
-                if (error) throw error;
-
-                if (data) {
-                    gameState.userId = data.id;
-                    gameState.username = data.username;
-                    gameState.petType = data.pet_type;
-                    gameState.level = data.level;
-                    gameState.exp = data.exp;
-                    gameState.coins = data.coins;
-                    gameState.streak = data.streak;
-                    gameState.lastVisit = data.last_visit;
-                    gameState.happiness = data.happiness;
-                    gameState.hunger = data.hunger;
-                    gameState.hygiene = data.hygiene;
-                    gameState.ownedItems = JSON.parse(data.owned_items || '[]');
-                    gameState.equippedItems = JSON.parse(data.equipped_items || '{"hat":null,"accessory":null}');
-                    gameState.completedTasks = JSON.parse(data.completed_tasks || '[]');
-
-                    await checkDailyStreak();
-                    await loadFriends();
-                }
-            } catch (error) {
-                console.error('Error cargando datos:', error);
-            }
-        }
-
-        async function saveGameState() {
-            try {
-                const { error } = await supabase
-                    .from('users')
-                    .update({
-                        level: gameState.level,
-                        exp: gameState.exp,
-                        coins: gameState.coins,
-                        streak: gameState.streak,
-                        last_visit: new Date().toISOString(),
-                        happiness: gameState.happiness,
-                        hunger: gameState.hunger,
-                        hygiene: gameState.hygiene,
-                        owned_items: JSON.stringify(gameState.ownedItems),
-                        equipped_items: JSON.stringify(gameState.equippedItems),
-                        completed_tasks: JSON.stringify(gameState.completedTasks)
-                    })
-                    .eq('id', gameState.userId);
-
-                if (error) throw error;
-            } catch (error) {
-                console.error('Error guardando datos:', error);
-            }
-        }
-
-        async function checkDailyStreak() {
-            const today = new Date().toDateString();
-            const lastVisit = gameState.lastVisit ? new Date(gameState.lastVisit).toDateString() : null;
-
-            if (!lastVisit) {
-                gameState.streak = 1;
-                gameState.completedTasks = [];
-            } else if (lastVisit !== today) {
-                const lastDate = new Date(lastVisit);
-                const todayDate = new Date(today);
-                const diffDays = Math.floor((todayDate - lastDate) / (1000 * 60 * 60 * 24));
-
-                if (diffDays === 1) {
-                    gameState.streak++;
-                    showNotification(`🔥 ¡Racha de ${gameState.streak} días!`, 'success');
-                    gameState.coins += gameState.streak * 10;
-                } else if (diffDays > 1) {
-                    gameState.streak = 1;
-                    showNotification('😢 Racha perdida. ¡Empieza de nuevo!', 'warning');
-                }
-                
-                gameState.completedTasks = [];
-            }
-            
-            gameState.lastVisit = new Date().toISOString();
-            await saveGameState();
-        }
-
-        function showSection(sectionId) {
-            document.querySelectorAll('.game-container > .section').forEach(section => {
-                section.classList.remove('active');
             });
-            document.getElementById(sectionId).classList.add('active');
-        }
 
-        function showGameScreen() {
-            showSection('gameScreen');
-            document.getElementById('logoutBtn').style.display = 'block';
-            setupPet();
-            updateUI();
-            renderTasks();
-            showShopCategory('food');
-            loadFriendsUI();
-        }
+            // Tareas
+            document.getElementById('feed-task').addEventListener('click', () => completeTask('feed', 10, 5));
+            document.getElementById('clean-task').addEventListener('click', () => completeTask('clean', 15, 8));
+            document.getElementById('play-task').addEventListener('click', () => completeTask('play', 12, 6));
+            document.getElementById('teeth-task').addEventListener('click', () => completeTask('teeth', 8, 4));
 
-        function showGameSection(section) {
-            document.querySelectorAll('#gameScreen .section').forEach(s => {
-                s.classList.remove('active');
-            });
-            document.getElementById(section).classList.add('active');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-        }
-
-        function setupPet() {
-            const petBody = document.getElementById('petBody');
-            const petEars = document.getElementById('petEars');
-            
-            petBody.className = 'pet-body ' + gameState.petType;
-
-            if (gameState.petType === 'cat') {
-                petEars.innerHTML = '<div class="ear"></div><div class="ear"></div>';
-            } else if (gameState.petType === 'dog') {
-                petEars.innerHTML = '<div class="ear dog"></div><div class="ear dog"></div>';
-            } else {
-                petEars.innerHTML = '<div class="ear" style="width: 20px; height: 20px; border-radius: 50%;"></div><div class="ear" style="width: 20px; height: 20px; border-radius: 50%;"></div>';
-            }
-
-            updateEquippedItems();
-        }
-
-        function updateUI() {
-            document.getElementById('level').textContent = gameState.level;
-            document.getElementById('streak').textContent = gameState.streak;
-            document.getElementById('coins').textContent = gameState.coins;
-            document.getElementById('streakDisplay').textContent = gameState.streak;
-            document.getElementById('welcomeUsername').textContent = gameState.username;
-            
-            const lastVisitText = gameState.lastVisit ? new Date(gameState.lastVisit).toLocaleDateString() : 'Hoy';
-            document.getElementById('lastVisit').textContent = lastVisitText;
-
-            updateStatusBars();
-            updateExpBar();
-        }
-
-        function updateStatusBars() {
-            document.getElementById('happiness').style.width = gameState.happiness + '%';
-            document.getElementById('happinessValue').textContent = gameState.happiness + '%';
-            
-            document.getElementById('hunger').style.width = gameState.hunger + '%';
-            document.getElementById('hungerValue').textContent = gameState.hunger + '%';
-            
-            document.getElementById('hygiene').style.width = gameState.hygiene + '%';
-            document.getElementById('hygieneValue').textContent = gameState.hygiene + '%';
-        }
-
-        function updateExpBar() {
-            const maxExp = gameState.level * 100;
-            const percentage = (gameState.exp / maxExp) * 100;
-            document.getElementById('expBar').style.width = percentage + '%';
-            document.getElementById('expBar').textContent = Math.floor(percentage) + '%';
-            document.getElementById('currentExp').textContent = gameState.exp;
-            document.getElementById('maxExp').textContent = maxExp;
-        }
-
-        function addExp(amount) {
-            gameState.exp += amount;
-            const maxExp = gameState.level * 100;
-            
-            if (gameState.exp >= maxExp) {
-                gameState.level++;
-                gameState.exp = gameState.exp - maxExp;
-                showNotification(`🎉 ¡Nivel ${gameState.level}!`, 'success');
-                gameState.happiness = Math.min(100, gameState.happiness + 10);
-            }
-            
-            updateUI();
-            saveGameState();
-        }
-
-        function renderTasks() {
-            const grid = document.getElementById('tasksGrid');
-            grid.innerHTML = '';
-            
-            tasks.forEach(task => {
-                const isCompleted = gameState.completedTasks.includes(task.id);
-                const card = document.createElement('div');
-                card.className = 'task-card' + (isCompleted ? ' completed' : '');
-                card.innerHTML = `
-                    <div class="task-icon"><i class="fas ${task.icon}"></i></div>
-                    <div class="task-name">${task.name}</div>
-                    <div class="task-reward">
-                        ${isCompleted ? '✅ Completada' : `<i class="fas fa-coins"></i> ${task.reward} + ${task.exp} EXP`}
-                    </div>
-                `;
-                
-                if (!isCompleted) {
-                    card.addEventListener('click', () => completeTask(task));
-                }
-                
-                grid.appendChild(card);
-            });
-        }
-
-        async function completeTask(task) {
-            if (gameState.completedTasks.includes(task.id)) return;
-            
-            gameState.completedTasks.push(task.id);
-            gameState.coins += task.reward;
-            addExp(task.exp);
-            
-            if (task.id === 'brush' || task.id === 'shower') {
-                gameState.hygiene = Math.min(100, gameState.hygiene + 15);
-            } else if (task.id === 'breakfast') {
-                gameState.hunger = Math.min(100, gameState.hunger + 20);
-            }
-            
-            gameState.happiness = Math.min(100, gameState.happiness + 5);
-            
-            showNotification(`✅ ${task.name} completada! +${task.reward} <i class="fas fa-coins"></i> +${task.exp} EXP`, 'success');
-            renderTasks();
-            updateUI();
-            await saveGameState();
-        }
-
-        function showShopCategory(category) {
-            currentCategory = category;
-            
-            document.querySelectorAll('.category-tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            event.target.classList.add('active');
-            
-            const grid = document.getElementById('shopGrid');
-            grid.innerHTML = '';
-            
-            shopItems[category].forEach(item => {
-                const isOwned = gameState.ownedItems.includes(item.id);
-                const isEquipped = item.type && gameState.equippedItems[item.type] === item.id;
-                
-                const card = document.createElement('div');
-                card.className = 'shop-item' + (isOwned ? ' owned' : '') + (isEquipped ? ' equipped' : '');
-                card.innerHTML = `
-                    <div class="item-icon"><i class="fas ${item.icon}"></i></div>
-                    <div style="font-size: 12px; font-weight: bold; margin-bottom: 5px;">${item.name}</div>
-                    <div class="item-price">
-                        ${isOwned ? (isEquipped ? '✅ Equipado' : '👆 Equipar') : `<i class="fas fa-coins"></i> ${item.price}`}
-                    </div>
-                `;
-                
-                card.addEventListener('click', () => {
-                    if (isOwned && item.type) {
-                        equipItem(item);
-                    } else if (!isOwned) {
-                        buyItem(item);
-                    }
+            // Tienda
+            document.querySelectorAll('.shop-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const itemType = item.getAttribute('data-item');
+                    const price = parseInt(item.getAttribute('data-price'));
+                    buyItem(itemType, price);
                 });
-                
-                grid.appendChild(card);
+            });
+
+            // Personalización
+            document.querySelectorAll('.pet-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.pet-option').forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            });
+
+            document.getElementById('save-pet').addEventListener('click', savePet);
+
+            // Cerrar modales
+            document.querySelectorAll('.close-modal').forEach(button => {
+                button.addEventListener('click', () => {
+                    customizationModal.style.display = 'none';
+                    dailyTasksModal.style.display = 'none';
+                });
+            });
+
+            document.getElementById('close-daily-tasks').addEventListener('click', () => {
+                dailyTasksModal.style.display = 'none';
             });
         }
 
-        async function buyItem(item) {
-            if (gameState.coins >= item.price) {
-                gameState.coins -= item.price;
+        // Completar una tarea
+        function completeTask(taskType, moneyReward, xpReward) {
+            // Actualizar estado
+            state.money += moneyReward;
+            state.xp += xpReward;
+            
+            // Actualizar estadísticas según el tipo de tarea
+            switch(taskType) {
+                case 'feed':
+                    state.hunger = Math.min(100, state.hunger + 15);
+                    break;
+                case 'clean':
+                    state.hygiene = Math.min(100, state.hygiene + 20);
+                    break;
+                case 'play':
+                    state.happiness = Math.min(100, state.happiness + 15);
+                    break;
+                case 'teeth':
+                    state.hygiene = Math.min(100, state.hygiene + 10);
+                    break;
+            }
+            
+            // Marcar tarea diaria como completada si corresponde
+            const dailyTaskIndex = state.dailyTasks.findIndex(task => 
+                task.type === taskType && !state.completedTasks.includes(task.id)
+            );
+            
+            if (dailyTaskIndex !== -1) {
+                state.completedTasks.push(state.dailyTasks[dailyTaskIndex].id);
+            }
+            
+            // Mostrar notificación
+            showNotification(`¡Tarea completada! +${moneyReward}💰 y +${xpReward}⭐`);
+            
+            // Actualizar UI y guardar estado
+            updateUI();
+            saveState();
+            
+            // Animación de la mascota
+            animatePet();
+        }
+
+        // Comprar un objeto
+        function buyItem(itemType, price) {
+            if (state.money >= price) {
+                state.money -= price;
+                state.inventory.push(itemType);
                 
-                if (item.effect) {
-                    if (item.effect === 'hunger') {
-                        gameState.hunger = Math.min(100, gameState.hunger + 30);
-                    } else if (item.effect === 'happiness') {
-                        gameState.happiness = Math.min(100, gameState.happiness + 20);
-                    }
-                    showNotification(`🍴 ¡Ñam ñam! ${item.name} consumida`, 'success');
-                } else {
-                    gameState.ownedItems.push(item.id);
-                    showNotification(`🎉 ${item.name} comprado!`, 'success');
-                }
+                showNotification(`¡Has comprado ${getItemName(itemType)} por ${price}💰!`);
                 
                 updateUI();
-                await saveGameState();
-                showShopCategory(currentCategory);
+                saveState();
             } else {
-                showNotification('❌ No tienes suficientes monedas', 'error');
+                showNotification('No tienes suficiente dinero', 'error');
             }
         }
 
-        async function equipItem(item) {
-            gameState.equippedItems[item.type] = item.id;
-            updateEquippedItems();
-            showNotification(`✨ ${item.name} equipado!`, 'success');
-            await saveGameState();
-            showShopCategory(currentCategory);
-        }
-
-        function updateEquippedItems() {
-            const hatEl = document.getElementById('hat');
-            const accessoryEl = document.getElementById('accessory');
+        // Guardar personalización de la mascota
+        function savePet() {
+            const selectedPet = document.querySelector('.pet-option.selected');
+            const petName = document.getElementById('pet-name').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
             
-            hatEl.innerHTML = '';
-            accessoryEl.innerHTML = '';
-            
-            if (gameState.equippedItems.hat) {
-                const hat = shopItems.clothes.find(i => i.id === gameState.equippedItems.hat);
-                if (hat) hatEl.innerHTML = `<i class="fas ${hat.icon}"></i>`;
-            }
-            
-            if (gameState.equippedItems.accessory) {
-                const acc = shopItems.accessories.find(i => i.id === gameState.equippedItems.accessory);
-                if (acc) accessoryEl.innerHTML = `<i class="fas ${acc.icon}"></i>`;
-            }
-        }
-
-        async function addFriend() {
-            const friendEmail = document.getElementById('searchFriend').value.trim();
-            
-            if (!friendEmail) {
-                showNotification('⚠️ Ingresa un email', 'error');
+            if (!selectedPet || !petName || !username || !password) {
+                showNotification('Por favor, completa todos los campos', 'error');
                 return;
             }
-
-            try {
-                const { data, error } = await supabase
-                    .from('users')
-                    .select('id, username, level, pet_type')
-                    .eq('email', friendEmail)
-                    .single();
-
-                if (error || !data) {
-                    showNotification('❌ Usuario no encontrado', 'error');
-                    return;
-                }
-
-                if (data.id === gameState.userId) {
-                    showNotification('⚠️ No puedes agregarte a ti mismo', 'error');
-                    return;
-                }
-
-                const { error: friendError } = await supabase
-                    .from('friends')
-                    .insert([
-                        {
-                            user_id: gameState.userId,
-                            friend_id: data.id
-                        }
-                    ]);
-
-                if (friendError) {
-                    showNotification('❌ Error al agregar amigo', 'error');
-                    return;
-                }
-
-                showNotification(`✅ ${data.username} agregado como amigo!`, 'success');
-                document.getElementById('searchFriend').value = '';
-                await loadFriends();
-            } catch (error) {
-                showNotification('❌ Error: ' + error.message, 'error');
-            }
-        }
-
-        async function loadFriends() {
-            try {
-                const { data, error } = await supabase
-                    .from('friends')
-                    .select(`
-                        friend:friend_id (
-                            username,
-                            level,
-                            pet_type,
-                            streak
-                        )
-                    `)
-                    .eq('user_id', gameState.userId);
-
-                if (error) throw error;
-
-                gameState.friends = data || [];
-                loadFriendsUI();
-            } catch (error) {
-                console.error('Error cargando amigos:', error);
-            }
-        }
-
-        function loadFriendsUI() {
-            const friendsList = document.getElementById('friendsList');
             
-            if (gameState.friends.length === 0) {
-                friendsList.innerHTML = '<p style="text-align: center; color: #666;">No tienes amigos todavía</p>';
-                return;
+            state.petType = selectedPet.getAttribute('data-type');
+            state.petName = petName;
+            state.username = username;
+            
+            // Cambiar color según el tipo de mascota
+            switch(state.petType) {
+                case 'cat':
+                    petBody.style.backgroundColor = '#ffcc99';
+                    break;
+                case 'dog':
+                    petBody.style.backgroundColor = '#d2b48c';
+                    break;
+                case 'hamster':
+                    petBody.style.backgroundColor = '#f0e68c';
+                    break;
             }
+            
+            // Generar tareas diarias
+            generateDailyTasks();
+            
+            customizationModal.style.display = 'none';
+            showNotification(`¡Bienvenido a DailyPaw, ${username}! Tu ${state.petType} ${petName} te espera.`);
+            
+            updateUI();
+            saveState();
+            
+            // Mostrar tareas diarias después de un breve retraso
+            setTimeout(() => {
+                dailyTasksModal.style.display = 'flex';
+            }, 1500);
+        }
 
-            friendsList.innerHTML = '';
-            gameState.friends.forEach(f => {
-                const friend = f.friend;
-                const item = document.createElement('div');
-                item.className = 'friend-item';
-                item.innerHTML = `
-                    <div>
-                        <div style="font-weight: bold;">${friend.username}</div>
-                        <div style="font-size: 12px; color: #666;">
-                            Nivel ${friend.level} • <i class="fas fa-fire"></i> ${friend.streak} días
-                        </div>
+        // Verificar inicio de sesión diario
+        function checkDailyLogin() {
+            const today = new Date().toDateString();
+            
+            if (state.lastLogin !== today) {
+                // Nuevo día
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yesterdayStr = yesterday.toDateString();
+                
+                if (state.lastLogin === yesterdayStr) {
+                    // Racha continua
+                    state.streak++;
+                } else if (state.lastLogin && state.lastLogin !== today) {
+                    // Racha rota
+                    state.streak = 1;
+                } else if (!state.lastLogin) {
+                    // Primera vez
+                    state.streak = 1;
+                }
+                
+                state.lastLogin = today;
+                
+                // Recompensa por racha
+                const streakBonus = Math.min(50, state.streak * 5);
+                state.money += streakBonus;
+                
+                // Generar nuevas tareas diarias
+                generateDailyTasks();
+                state.completedTasks = [];
+                
+                if (streakBonus > 0) {
+                    showNotification(`¡Racha de ${state.streak} días! Bonus: +${streakBonus}💰`);
+                }
+                
+                saveState();
+                updateUI();
+            }
+        }
+
+        // Generar tareas diarias
+        function generateDailyTasks() {
+            const tasks = [
+                { id: 1, type: 'feed', name: 'Alimentar a tu mascota', reward: 10 },
+                { id: 2, type: 'clean', name: 'Bañar a tu mascota', reward: 15 },
+                { id: 3, type: 'play', name: 'Jugar con tu mascota', reward: 12 },
+                { id: 4, type: 'teeth', name: 'Cepillar los dientes', reward: 8 },
+                { id: 5, type: 'backpack', name: 'Preparar la mochila', reward: 20 }
+            ];
+            
+            // Seleccionar 3 tareas aleatorias
+            state.dailyTasks = [];
+            const shuffled = [...tasks].sort(() => 0.5 - Math.random());
+            state.dailyTasks = shuffled.slice(0, 3);
+            
+            // Actualizar lista de tareas diarias en el modal
+            updateDailyTasksList();
+        }
+
+        // Actualizar lista de tareas diarias
+        function updateDailyTasksList() {
+            const dailyTasksList = document.getElementById('daily-tasks-list');
+            dailyTasksList.innerHTML = '';
+            
+            state.dailyTasks.forEach(task => {
+                const isCompleted = state.completedTasks.includes(task.id);
+                
+                const taskElement = document.createElement('div');
+                taskElement.className = `daily-task ${isCompleted ? 'task-completed' : ''}`;
+                
+                taskElement.innerHTML = `
+                    <div class="task-info">
+                        <span>${task.name}</span>
                     </div>
-                    <div style="font-size: 30px;">
-                        ${friend.pet_type === 'cat' ? '<i class="fas fa-cat"></i>' : 
-                          friend.pet_type === 'dog' ? '<i class="fas fa-dog"></i>' : 
-                          '<i class="fas fa-otter"></i>'}
+                    <div class="task-reward">
+                        <span>+${task.reward}💰</span>
                     </div>
                 `;
-                friendsList.appendChild(item);
+                
+                dailyTasksList.appendChild(taskElement);
             });
         }
 
-        function showNotification(message, type) {
-            const notification = document.getElementById('notification');
-            notification.innerHTML = message;
-            notification.style.display = 'block';
+        // Actualizar la interfaz de usuario
+        function updateUI() {
+            moneyElement.textContent = state.money;
+            streakElement.textContent = state.streak;
+            xpElement.textContent = state.xp;
             
-            if (type === 'success') {
-                notification.style.background = 'linear-gradient(135deg, #4CAF50, #8BC34A)';
-                notification.style.color = 'white';
-            } else if (type === 'error') {
-                notification.style.background = 'linear-gradient(135deg, #f5576c, #f093fb)';
-                notification.style.color = 'white';
-            } else if (type === 'warning') {
-                notification.style.background = 'linear-gradient(135deg, #FFD700, #FFA500)';
-                notification.style.color = 'white';
+            // Actualizar barras de estado
+            document.querySelector('.hunger-fill').style.width = `${state.hunger}%`;
+            document.querySelector('.happiness-fill').style.width = `${state.happiness}%`;
+            document.querySelector('.hygiene-fill').style.width = `${state.hygiene}%`;
+            
+            // Actualizar racha
+            updateStreakDisplay();
+            
+            // Actualizar inventario
+            updateInventory();
+            
+            // Actualizar tareas diarias
+            updateDailyTasksList();
+        }
+
+        // Actualizar visualización de la racha
+        function updateStreakDisplay() {
+            streakDaysElement.innerHTML = '';
+            
+            for (let i = 0; i < 7; i++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = `streak-day ${i < state.streak ? 'active' : ''}`;
+                streakDaysElement.appendChild(dayElement);
+            }
+        }
+
+        // Actualizar inventario
+        function updateInventory() {
+            inventoryElement.innerHTML = '';
+            
+            state.inventory.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'inventory-item';
+                
+                // Icono según el tipo de objeto
+                let icon = '❓';
+                switch(item) {
+                    case 'food': icon = '🍖'; break;
+                    case 'toy': icon = '🎾'; break;
+                    case 'hat': icon = '🧢'; break;
+                    case 'bow': icon = '🎀'; break;
+                }
+                
+                itemElement.textContent = icon;
+                inventoryElement.appendChild(itemElement);
+            });
+        }
+
+        // Mostrar notificación
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.className = 'notification';
+            
+            if (type === 'error') {
+                notification.style.backgroundColor = 'var(--danger)';
+            } else {
+                notification.style.backgroundColor = 'var(--success)';
             }
             
+            notification.classList.add('show');
+            
             setTimeout(() => {
-                notification.style.display = 'none';
+                notification.classList.remove('show');
             }, 3000);
+        }
+
+        // Obtener nombre del objeto
+        function getItemName(itemType) {
+            switch(itemType) {
+                case 'food': return 'Comida Premium';
+                case 'toy': return 'Juguete Nuevo';
+                case 'hat': return 'Sombrero';
+                case 'bow': return 'Lazo';
+                default: return 'Objeto';
+            }
+        }
+
+        // Animación de la mascota
+        function animatePet() {
+            petBody.style.transform = 'translate(-50%, -50%) scale(1.1)';
+            setTimeout(() => {
+                petBody.style.transform = 'translate(-50%, -50%) scale(1)';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
